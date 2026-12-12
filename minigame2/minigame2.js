@@ -4,9 +4,9 @@ let score = 0;
 
 function setup() {
   createCanvas(800, 400);
-  noCursor(); // Hide default mouse arrow
+  textFont("LesFlosSans");
+  document.fonts.load('24px "LesFlosSans"');
 
-  // Place 10 bones in the desert
   for (let i = 0; i < 10; i++) {
     bones.push({
       x: random(80, width - 120),
@@ -14,36 +14,35 @@ function setup() {
     });
   }
 
-  // Place 8 cacti in the desert
   for (let i = 0; i < 8; i++) {
     cacti.push({
       x: random(80, width - 120),
-      y: random(90, height - 60)
+      y: random(90, height - 60),
+      hitCooldown: 0
     });
   }
 }
 
 function draw() {
-  // Desert sand background
   background(237, 201, 138);
 
-  // Spike's house on the right
   drawHouse(width - 60, 70);
 
-  // Draw and collect bones
   for (let i = bones.length - 1; i >= 0; i--) {
     let b = bones[i];
     drawBone(b.x, b.y);
 
-    // Collect bone when dog nose touches it
     if (dist(mouseX, mouseY, b.x, b.y) < 35) {
       bones.splice(i, 1);
       score++;
 
-      // Bring back mouse arrow and show Continue Story button at 10 bones
       if (score >= 10) {
-        cursor();
-        let btn = document.getElementById("continue-btn");
+        document.body.classList.add("game-won");
+        const cursorImg = document.getElementById("cursor-img");
+        if (cursorImg) {
+          cursorImg.style.display = "none";
+        }
+        const btn = document.getElementById("continue-btn");
         if (btn) {
           btn.classList.remove("hidden");
         }
@@ -51,48 +50,31 @@ function draw() {
     }
   }
 
-  // Draw cacti (only active while playing)
   for (let c of cacti) {
     drawCactus(c.x, c.y);
 
-    // Lose a point if you touch a cactus before finishing
-    if (score < 10 && dist(mouseX, mouseY, c.x, c.y) < 28 && score > 0) {
-      score--;
-      c.x = random(80, width - 120);
-      c.y = random(90, height - 60);
+    if (c.hitCooldown > 0) {
+      c.hitCooldown--;
+    }
+
+    if (score < 10 && dist(mouseX, mouseY, c.x, c.y) < 28 && c.hitCooldown === 0) {
+      if (score > 0) {
+        score--;
+      }
+      c.hitCooldown = 45;
     }
   }
 
-  // Score text
   fill(255);
+  textFont("LesFlosSans");
   textSize(24);
   text("Bones Sniffed: " + score + " / 10", 20, 40);
 
-  // Win message when all 10 bones are collected
   if (score >= 10) {
     text("You found the trail to Spike's house!", 20, 75);
-  } else {
-    // Draw the dog nose cursor while playing
-    drawDogNose(mouseX, mouseY);
   }
 }
 
-// Dog nose shape
-function drawDogNose(x, y) {
-  push();
-  translate(x, y);
-  noStroke();
-  fill(190, 145, 95); // Snout fur
-  ellipse(0, 6, 50, 40);
-  fill(45, 30, 25); // Nose pad
-  ellipse(0, -2, 36, 24);
-  fill(15); // Nostrils
-  ellipse(-8, -2, 7, 5);
-  ellipse(8, -2, 7, 5);
-  pop();
-}
-
-// Cactus shape
 function drawCactus(x, y) {
   push();
   translate(x, y);
@@ -104,10 +86,20 @@ function drawCactus(x, y) {
   rect(-16, -12, 10, 18, 5);
   rect(12, 2, 14, 10, 5);
   rect(16, -6, 10, 18, 5);
+
+  stroke(255, 225, 75);
+  strokeWeight(2);
+  line(-8, -14, -12, -16);
+  line(8, -12, 12, -14);
+  line(-8, 6, -12, 5);
+  line(8, 12, 12, 11);
+  line(-21, -14, -25, -16);
+  line(-16, -21, -16, -25);
+  line(21, -8, 25, -10);
+  line(16, -15, 16, -19);
   pop();
 }
 
-// Bone shape
 function drawBone(x, y) {
   push();
   translate(x, y);
@@ -122,7 +114,6 @@ function drawBone(x, y) {
   pop();
 }
 
-// Spike's house shape
 function drawHouse(x, y) {
   push();
   translate(x, y);
@@ -136,3 +127,24 @@ function drawHouse(x, y) {
   rect(0, 18, 14, 20);
   pop();
 }
+
+document.addEventListener("mousemove", (e) => {
+  const cursorImg = document.getElementById("cursor-img");
+  if (!cursorImg) return;
+
+  if (score >= 10) {
+    cursorImg.style.display = "none";
+    return;
+  }
+
+  cursorImg.style.display = "block";
+  cursorImg.style.left = e.clientX + "px";
+  cursorImg.style.top = e.clientY + "px";
+});
+
+document.addEventListener("mouseleave", () => {
+  const cursorImg = document.getElementById("cursor-img");
+  if (cursorImg) {
+    cursorImg.style.display = "none";
+  }
+});
