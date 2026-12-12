@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chapter 4: Another Way</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background-color: #FAD76E;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .story-box {
+      width: min(750px, 92vw);
+    }
+
+    .chapter-title {
+      font-size: 50px;
+      margin-top: 0;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    .chapter-art {
+      display: block;
+      height: 340px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      margin: 0 auto 25px;
+      border: 3px solid #ffffff;
+      border-radius: 8px;
+    }
+
+    .story-text {
+      font-size: 25px;
+      line-height: 1.6;
+      min-height: 220px;
+      margin-bottom: 30px;
+    }
+
+    .story-text p {
+      margin: 0 0 14px 0;
+    }
+
+    .speaker-andy {
+      color: #c98a4b;
+      text-shadow: 1px 1px 0 #0e3d25;
+    }
+
+    .speaker-olaf {
+      color: #4da3ff;
+      text-shadow: 1px 1px 0 #0e3d25;
+    }
+
+    .speaker-spike {
+      color: #2e7d32;
+      text-shadow: 1px 1px 0 #0e3d25;
+    }
+
+    .play-button {
+      display: inline-block;
+      padding: 12px 28px;
+      background-color: #ffffff;
+      color: #111111;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: opacity 0.4s ease, background-color 0.3s ease;
+    }
+
+    .play-button:hover {
+      background-color: #cccccc;
+    }
+
+    /* Hides the button until text finishes */
+    .hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="story-box">
+    <h1 class="chapter-title">Chapter 4: Another Way</h1>
+
+    <img src="yay.gif" alt="Chapter 4 Illustration" class="chapter-art">
+
+    <div id="story-text" class="story-text"></div>
+
+    <a id="minigame-btn" href="chapter5.html" class="play-button hidden">Continue story &rarr;</a>
+  </div>
+
+<!-- No "controls" attribute = completely invisible! -->
+<audio id="bg-music" src="youre-in-love.mp3" autoplay loop></audio>
+
+<script>
+  const music = document.getElementById("bg-music");
+
+  // Try to autoplay right away (works if the user already interacted with the site)
+  music.play().catch(() => {
+    // If Chrome blocks autoplay, start playing invisibly on the first click anywhere
+    document.addEventListener("click", () => {
+      music.play();
+    }, { once: true });
+  });
+</script>
+
+  <script>
+    // Chapter 4 story text
+    const fullStory = "Spike: Long time no see!! Olaf: Mind taking us home on your new ride? Andy: Now this is better than hitchhiking.";
+
+    // Break the story into separate lines at each speaker's name
+    const lines = fullStory.split(/(?=Andy:|Olaf:|Spike:)/).map(line => line.trim());
+
+    const wordSpeed = 200;
+    const textContainer = document.getElementById("story-text");
+    const buttonElement = document.getElementById("minigame-btn");
+
+    let lineIndex = 0;
+    let wordIndex = 0;
+    let currentParagraph = null;
+
+    const timer = setInterval(() => {
+      if (lineIndex < lines.length) {
+        const words = lines[lineIndex].split(" ");
+
+        // Create a brand new <p> tag at the start of each speaker's line
+        if (wordIndex === 0) {
+          currentParagraph = document.createElement("p");
+
+          if (lines[lineIndex].startsWith("Andy:")) {
+            currentParagraph.classList.add("speaker-andy");
+          } else if (lines[lineIndex].startsWith("Olaf:")) {
+            currentParagraph.classList.add("speaker-olaf");
+          } else if (lines[lineIndex].startsWith("Spike:")) {
+            currentParagraph.classList.add("speaker-spike");
+          }
+
+          textContainer.appendChild(currentParagraph);
+        }
+
+        // Add the next word to that specific <p> tag
+        currentParagraph.textContent += (wordIndex === 0 ? "" : " ") + words[wordIndex];
+        wordIndex++;
+
+        // Move to the next speaker's line when finished
+        if (wordIndex >= words.length) {
+          lineIndex++;
+          wordIndex = 0;
+        }
+      } else {
+        clearInterval(timer);
+        buttonElement.classList.remove("hidden");
+      }
+    }, wordSpeed);
+  </script>
+
+</body>
+</html>
+

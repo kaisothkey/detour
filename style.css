@@ -1,0 +1,51 @@
+@font-face {
+  font-family: "LesFlosSans";
+  src: url("lesflossans.otf") format("opentype");
+}
+
+body {
+  font-family: "LesFlosSans", sans-serif;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+.speaker-andy {
+  color: #c98a4b;
+  text-shadow:
+    -1px -1px 0 #0b2e1c,
+     1px -1px 0 #0b2e1c,
+    -1px  1px 0 #0b2e1c,
+     1px  1px 0 #0b2e1c;
+}
+
+.speaker-olaf {
+  color: #4da3ff;
+  text-shadow:
+    -1px -1px 0 #0b2e1c,
+     1px -1px 0 #0b2e1c,
+    -1px  1px 0 #0b2e1c,
+     1px  1px 0 #0b2e1c;
+}
+
+    canvas {
+      cursor: none;
+    }
+
+    body.game-won canvas {
+      cursor: auto;
+    }
+
+    #cursor-img {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 110px;
+      height: auto;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+      display: none;
+    }
+

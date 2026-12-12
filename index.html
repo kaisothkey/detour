@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Detour</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background-color: #568018;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .homepage-art {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 90vw;
+      max-height: 60vh;
+      border: 3px solid #ffffff;
+      border-radius: 4px;
+      margin-bottom: 25px;
+    }
+
+    .hook-text {
+      font-size: 24px;
+      line-height: 1.5;
+      max-width: 800px;
+      margin: 0 0 30px 0;
+      font-weight: bold;
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      max-width: 1100px;
+      width: 100%;
+      margin-bottom: 35px;
+      text-align: left;
+    }
+
+    .columns p,
+    .story-notes p {
+      font-size: 20px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .story-notes {
+      max-width: 1100px;
+      width: 100%;
+      margin-bottom: 40px;
+      text-align: left;
+    }
+
+    .story-notes p + p {
+      margin-top: 20px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1100px;
+      width: 100%;
+      margin-bottom: 40px;
+    }
+
+    .gallery-grid figure {
+      margin: 0;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      border: 3px solid #ffffff;
+      border-radius: 4px;
+    }
+
+    .gallery-grid figcaption {
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .play-button {
+      display: inline-block;
+      padding: 15px 36px;
+      font-size: 22px;
+      background-color: #ffffff;
+      color: #111111;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+    }
+
+    .play-button:hover {
+      background-color: #cccccc;
+    }
+
+    @media (max-width: 800px) {
+      .columns,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .story-notes {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <img src="detour.png" alt="Olaf and Andy Cover Art" class="homepage-art">
+
+  <p class="hook-text">
+    Join Olaf and Andy on a holiday adventure to visit family! Hitchhike down the highway, sniff your way through the desert, and rummage a yard sale for gifts before the big family reunion.
+  </p>
+
+  <div class="columns">
+    <p>
+      A story game following two brothers, Olaf & Andy, of the Peanuts franchise created by cartoonist Charles M. Schulz. Olaf, seen always wearing a blue cap and preferred to be called 'roly-poly.' Andy, identical to his brother Snoopy, has light brown ears and ruffled fur. The two often travel together and never settle down.
+    </p>
+
+    <p>
+      Far away from their destination, the pair are making a trip to Daisy Hill Puppy Farm, their home, with their parents and 5 other siblings. In this story the duo will inevitably face detours and unexpected encounters. The viewer will be able to lead the story along and help the brothers get to their destination.
+    </p>
+
+    <p>
+      The purpose of this story game is to provide optimism—the light at the end of the tunnel, if you will. This game is meant to be about enjoying detours rather than rushing towards a goal. Please enjoy this story game as it's meant to be light-hearted!
+    </p>
+  </div>
+
+<div class="story-notes">
+    <h2 class="notes-heading">Behind the Game</h2>
+
+    <p>
+      Detour, is built of webpages and mini games that uses HTML and P5.JS. When we were first taught to make our own HTML webpages, I made 'Curiosity Saved the Cat,' but wasn't satisfied with how it turned out. I knew I wanted to explore this further and create something more engaging for my viewers. Seeing how Olia Lialina's "My Boyfriend Cameback from the War," as well as Anna Anthropy, 'Queers in Love at the End of the World,' I enjoyed choosing my own options and it proved to me that this was another way of story telling.
+    </p>
+
+    <p>
+      I chose to create a game with these two specific characters because of the upcoming holiday season. I based it off of my own life as I also have a sister. Olaf being myself and Andy representing my sister, their personalities are quite identical to how we are. Olaf is known to be more laid-back while Andy is assertive but together they're free-spirited. Almost like a reenactment of how my sister and I solve real life issues haha!
+    </p>
+  </div>
+
+<div class="gallery-grid">
+  <figure>
+    <img src="sketch1.jpg" alt="minigame1 sketch">
+    <figcaption>Minigame 1 Sketch</figcaption>
+  </figure>
+
+  <figure>
+    <img src="sketch2.jpg" alt="minigame2 sketch">
+    <figcaption>Minigame 2 Sketch</figcaption>
+  </figure>
+
+  <figure class="moodboard-item">
+    <img src="moodboard.png" alt="final project moodboard">
+    <figcaption>Moodboard</figcaption>
+  </figure>
+</div>
+
+  <a href="chapter1.html" class="play-button">Start Story &rarr;</a>
+
+</body>
+</html>
