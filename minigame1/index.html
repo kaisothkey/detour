@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 2: Hitchhiking</title>
+  <link rel="stylesheet" href="../style.css">
 
   <!-- PLEASE NO CHANGES BELOW THIS LINE (UNTIL I SAY SO) -->
   <script language="javascript" type="text/javascript" src="libraries/p5.min.js"></script>
@@ -13,7 +15,6 @@
     body {
       background-color: #87CEEB;
       color: #ffffff;
-      font-family: sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -37,15 +38,30 @@
       margin-bottom: 25px;
     }
 
-    /* Frames the p5.js game canvas cleanly */
     canvas {
       border: 4px solid #ffffff;
       border-radius: 12px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
       display: block;
+      cursor: none;
     }
 
-    /* Matches your Chapter 1 button style */
+    body.game-won canvas {
+      cursor: auto;
+    }
+
+    #cursor-img {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 120px;
+      height: auto;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+      display: none;
+    }
+
     .play-button {
       display: inline-block;
       margin-top: 25px;
@@ -63,7 +79,6 @@
       background-color: #cccccc;
     }
 
-    /* Hides the button until 15 cars are caught */
     .hidden {
       opacity: 0;
       pointer-events: none;
@@ -72,23 +87,21 @@
 </head>
 <body>
 
+  <img id="cursor-img" src="pair.png" alt="">
+
   <h1>Chapter 2: Hitchhiking</h1>
   <p>Tap on 15 passing cars to help them get to their destination!</p>
 
-  <!-- p5.js puts the game canvas inside <main> -->
   <main></main>
 
   <a href="../chapter2.html" id="continue-btn" class="play-button hidden">Continue Story &rarr;</a>
 
-  <!-- No "controls" attribute = completely invisible! -->
   <audio id="bg-music" src="traffic.mp3" autoplay loop></audio>
 
   <script>
     const music = document.getElementById("bg-music");
 
-    // Try to autoplay right away (works if the user already interacted with the site)
     music.play().catch(() => {
-      // If Chrome blocks autoplay, start playing invisibly on the first click anywhere
       document.addEventListener("click", () => {
         music.play();
       }, { once: true });
@@ -97,4 +110,3 @@
 
 </body>
 </html>
-
