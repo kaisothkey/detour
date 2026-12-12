@@ -1,179 +1,82 @@
-let instruments = [];
-let junkItems = [];
-let score = 0;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 5: We Made It</title>
+  <link rel="stylesheet" href="../style.css">
 
-function setup() {
-  createCanvas(800, 400);
-  noCursor(); // Hide default mouse arrow
+  <!-- PLEASE NO CHANGES BELOW THIS LINE (UNTIL I SAY SO) -->
+  <script language="javascript" type="text/javascript" src="libraries/p5.min.js"></script>
+  <script language="javascript" type="text/javascript" src="minigame3.js"></script>
+  <!-- OK, YOU CAN MAKE CHANGES BELOW THIS LINE AGAIN -->
 
-  // Place 12 junk boxes across the yard sale
-  for (let i = 0; i < 12; i++) {
-    junkItems.push({
-      x: random(80, width - 80),
-      y: random(95, height - 75)
-    });
-  }
-
-  // Place 10 instruments (some tucked right behind the junk boxes!)
-  let types = ["guitar", "drum", "banjo"];
-  for (let i = 0; i < 10; i++) {
-    let bx = random(80, width - 80);
-    let by = random(95, height - 75);
-
-    // Tuck the first 6 instruments slightly behind a junk box
-    if (i < 6) {
-      let box = junkItems[i];
-      bx = box.x + random(-18, 18);
-      by = box.y + random(-14, 14);
+  <style>
+    body {
+      background-color: #6EB95F;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
     }
 
-    instruments.push({
-      x: bx,
-      y: by,
-      type: random(types)
-    });
-  }
-}
-
-function draw() {
-  // Sunny grassy lawn background
-  background(110, 185, 95);
-
-  // Solid brown Yard Sale sign along the top
-  drawYardSaleSign();
-
-  // Draw and collect instruments first
-  for (let i = instruments.length - 1; i >= 0; i--) {
-    let item = instruments[i];
-    drawInstrument(item.x, item.y, item.type);
-
-    // Collect instrument when paw touches it (larger grab radius for bigger instruments)
-    if (dist(mouseX, mouseY, item.x, item.y) < 45) {
-      instruments.splice(i, 1);
-      score++;
-
-      // Bring back mouse arrow and reveal Continue Story button at 10
-      if (score >= 10) {
-        cursor();
-        let btn = document.getElementById("continue-btn");
-        if (btn) {
-          btn.classList.remove("hidden");
-        }
-      }
+    h1 {
+      font-size: 46px;
+      margin-top: 0;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
     }
-  }
 
-  // Draw junk boxes on top
-  for (let j of junkItems) {
-    drawJunk(j.x, j.y);
-
-    // Lose a point if you bump directly into the center of a junk box
-    if (score < 10 && dist(mouseX, mouseY, j.x, j.y) < 26 && score > 0) {
-      score--;
-      j.x = random(80, width - 80);
-      j.y = random(95, height - 75);
+    p {
+      font-size: 24px;
+      line-height: 1.4;
+      margin-top: 0;
+      margin-bottom: 25px;
     }
-  }
 
-  // Score text at the bottom
-  fill(255);
-  noStroke();
-  textSize(22);
-  textAlign(LEFT, BASELINE);
-  text("Instruments Found: " + score + " / 10", 20, height - 20);
+    canvas {
+      border: 4px solid #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      display: block;
+    }
 
-  // Win message at the bottom when all 10 instruments are collected
-  if (score >= 10) {
-    textSize(18);
-    text("You found enough gifts!", 310, height - 20);
-  } else {
-    // Draw the rummaging dog paw cursor while playing
-    drawDogPaw(mouseX, mouseY);
-  }
-}
+    .play-button {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 14px 32px;
+      font-size: 20px;
+      background-color: #ffffff;
+      color: #111111;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: opacity 0.4s ease, background-color 0.3s ease;
+    }
 
-// Solid single-color brown Yard Sale sign
-function drawYardSaleSign() {
-  noStroke();
-  fill(139, 90, 43); // Single solid brown color
-  rect(270, 15, 260, 44, 8);
-  fill(255);
-  textAlign(CENTER, CENTER);
-  textSize(22);
-  text("YARD SALE", 400, 37);
-  textAlign(LEFT, BASELINE);
-}
+    .play-button:hover {
+      background-color: #cccccc;
+    }
 
-// Bigger instrument shapes (scaled up so they are larger than the crates)
-function drawInstrument(x, y, type) {
-  push();
-  translate(x, y);
-  scale(1.65);
-  noStroke();
-  rectMode(CENTER);
+    .hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
 
-  if (type === "guitar") {
-    rotate(-0.4);
-    fill(190, 110, 45);
-    ellipse(-12, 0, 24, 22); // Lower body
-    ellipse(0, 0, 18, 16);   // Upper body
-    fill(110, 60, 25);
-    rect(16, 0, 22, 5);      // Centered neck
-    rect(28, 0, 6, 8, 2);    // Headstock
-    fill(50, 30, 15);
-    ellipse(-4, 0, 7, 7);    // Sound hole
-  } else if (type === "drum") {
-    fill(220, 50, 50);
-    rect(0, 4, 28, 18, 3);
-    fill(245);
-    ellipse(0, -5, 28, 10);
-    stroke(210, 170, 110);
-    strokeWeight(2);
-    line(-14, -14, 6, -4);
-    line(14, -14, -6, -4);
-    noStroke();
-  } else {
-    rotate(-0.4);
-    fill(130, 75, 35);
-    ellipse(-10, 0, 24, 24); // Wood rim
-    fill(245, 235, 210);
-    ellipse(-10, 0, 19, 19); // Cream drum head
-    fill(110, 60, 25);
-    rect(12, 0, 24, 4);      // Centered neck
-    rect(25, 0, 5, 7, 2);    // Peghead
-    fill(60);
-    rect(-12, 0, 3, 8);      // Bridge
-  }
-  pop();
-}
+  <h1>Chapter 5: We Made It</h1>
+  <p>Get gifts for the fam to continue the story!</p>
 
-// Junk box obstacle
-function drawJunk(x, y) {
-  push();
-  translate(x, y);
-  noStroke();
-  rectMode(CENTER);
-  fill(130, 100, 70);
-  rect(0, 0, 48, 36, 4);
-  stroke(80, 60, 40);
-  strokeWeight(3);
-  line(-20, -14, 20, 14);
-  line(20, -14, -20, 14);
-  noStroke();
-  pop();
-}
+  <main></main>
 
-// Rummaging dog paw cursor
-function drawDogPaw(x, y) {
-  push();
-  translate(x, y);
-  noStroke();
-  fill(139, 90, 43);
-  ellipse(0, 6, 26, 20);
-  ellipse(-14, -8, 10, 13);
-  ellipse(-5, -14, 10, 13);
-  ellipse(5, -14, 10, 13);
-  ellipse(14, -8, 10, 13);
-  pop();
-}
+  <a href="../chapter6.html" id="continue-btn" class="play-button hidden">Continue Story &rarr;</a>
 
+</body>
+</html>
