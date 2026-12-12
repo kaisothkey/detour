@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 5: We Made It</title>
+  <link rel="stylesheet" href="../style.css">
 
   <!-- PLEASE NO CHANGES BELOW THIS LINE (UNTIL I SAY SO) -->
   <script language="javascript" type="text/javascript" src="libraries/p5.min.js"></script>
@@ -13,7 +15,6 @@
     body {
       background-color: #6EB95F;
       color: #ffffff;
-      font-family: sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -38,7 +39,6 @@
       margin-bottom: 25px;
     }
 
-    /* Frames the p5.js game canvas cleanly */
     canvas {
       border: 4px solid #ffffff;
       border-radius: 12px;
@@ -46,7 +46,6 @@
       display: block;
     }
 
-    /* Matches your Chapter 1 button style */
     .play-button {
       display: inline-block;
       margin-top: 25px;
@@ -64,7 +63,6 @@
       background-color: #cccccc;
     }
 
-    /* Hides the button until 10 instruments are found */
     .hidden {
       opacity: 0;
       pointer-events: none;
@@ -76,7 +74,6 @@
   <h1>Chapter 5: We Made It</h1>
   <p>Get gifts for the fam to continue the story!</p>
 
-  <!-- p5.js puts the game canvas inside <main> -->
   <main></main>
 
   <a href="../chapter6.html" id="continue-btn" class="play-button hidden">Continue Story &rarr;</a>
